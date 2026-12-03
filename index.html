@@ -24,9 +24,73 @@
 
             <nav class="nav-menu" aria-label="Main Navigation">
                 <button class="nav-link active" data-view="home" type="button">Home</button>
-                <button class="nav-link" data-view="tictactoe" type="button">Tic-Tac-Toe</button>
-                <button class="nav-link" data-view="snake" type="button">Snake</button>
-                <button class="nav-link" data-view="rps" type="button">Rock Paper Scissors</button>
+                <div class="nav-dropdown-wrapper">
+                    <button id="nav-games-btn" class="nav-link nav-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open Games Catalog Menu">
+                        <span class="nav-icon" aria-hidden="true">🎮</span>
+                        <span>Games</span>
+                        <span class="dropdown-caret" aria-hidden="true">▼</span>
+                    </button>
+                    <div id="games-dropdown" class="games-dropdown-menu hidden" role="menu" aria-label="Arcade Games Menu">
+                        <div class="games-dropdown-header">
+                            <span class="dropdown-header-title">ARCADE VAULT (10 GAMES)</span>
+                        </div>
+                        <div class="games-dropdown-grid">
+                            <!-- Playable Live Games -->
+                            <button class="games-dropdown-item nav-link" data-view="tictactoe" type="button" role="menuitem">
+                                <span class="item-icon">❌⭕</span>
+                                <span class="item-name">Tic-Tac-Toe</span>
+                                <span class="item-badge live">PLAY</span>
+                            </button>
+                            <button class="games-dropdown-item nav-link" data-view="snake" type="button" role="menuitem">
+                                <span class="item-icon">🐍</span>
+                                <span class="item-name">Snake</span>
+                                <span class="item-badge live">PLAY</span>
+                            </button>
+                            <button class="games-dropdown-item nav-link" data-view="rps" type="button" role="menuitem">
+                                <span class="item-icon">✊✋✌️</span>
+                                <span class="item-name">Rock Paper Scissors</span>
+                                <span class="item-badge live">PLAY</span>
+                            </button>
+
+                            <button class="games-dropdown-item nav-link" data-view="2048" type="button" role="menuitem">
+                                <span class="item-icon">🔢</span>
+                                <span class="item-name">2048</span>
+                                <span class="item-badge live">PLAY</span>
+                            </button>
+
+                            <button class="games-dropdown-item nav-link" data-view="quiz" type="button" role="menuitem">
+                                <span class="item-icon">🧠</span>
+                                <span class="item-name">Quiz Game</span>
+                                <span class="item-badge live">PLAY</span>
+                            </button>
+
+                            <button class="games-dropdown-item nav-link" data-view="typing" type="button" role="menuitem">
+                                <span class="item-icon">⌨️</span>
+                                <span class="item-name">Typing Speed</span>
+                                <span class="item-badge live">PLAY</span>
+                            </button>
+
+                            <button class="games-dropdown-item nav-link" data-view="sudoku" type="button" role="menuitem">
+                                <span class="item-icon">🧩</span>
+                                <span class="item-name">Sudoku</span>
+                                <span class="item-badge live">PLAY</span>
+                            </button>
+                            <button class="games-dropdown-item nav-link" data-view="memory" type="button" role="menuitem">
+                                <span class="item-icon">🎴</span>
+                                <span class="item-name">Memory Match</span>
+                                <span class="item-badge live">PLAY</span>
+                            </button>
+                            <button class="games-dropdown-item nav-link" data-view="racing" type="button" role="menuitem">
+                                <span class="item-icon">🏎️</span>
+                                <span class="item-name">Car Racing</span>
+                                <span class="item-badge live">PLAY</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="nav-link nav-quick-link" data-view="tictactoe" type="button">Tic-Tac-Toe</button>
+                <button class="nav-link nav-quick-link" data-view="snake" type="button">Snake</button>
+                <button class="nav-link nav-quick-link" data-view="rps" type="button">Rock Paper Scissors</button>
             </nav>
 
             <div class="nav-actions">
@@ -89,8 +153,8 @@
                     </p>
                     <div class="hero-stats-strip">
                         <div class="quick-stat">
-                            <span class="qs-num">3</span>
-                            <span class="qs-label">Arcade Games</span>
+                            <span class="qs-num">10</span>
+                            <span class="qs-label">Arcade Titles</span>
                         </div>
                         <div class="quick-stat">
                             <span class="qs-num">100%</span>
@@ -179,6 +243,144 @@
                         </div>
                         <button class="btn btn-primary" data-play-game="rps" type="button">
                             <span>PLAY RPS</span>
+                            <span class="btn-arrow">➔</span>
+                        </button>
+                    </article>
+
+                    <!-- Game Card 4: 2048 -->
+                    <article class="game-card card-2048">
+                        <div class="card-glow"></div>
+                        <div class="card-badge badge-gold">NUMBER PUZZLE</div>
+                        <div class="card-icon-wrapper">
+                            <span class="game-avatar">🔢</span>
+                        </div>
+                        <h3 class="card-title">2048</h3>
+                        <p class="card-desc">
+                            Slide numbers across the 5×5 cyber grid. Merge matching tiles to double their value
+                            and aim for the legendary 2048 tile in this addictive mathematical puzzle!
+                        </p>
+                        <div class="card-features">
+                            <span>✨ 5×5 Neon Grid</span>
+                            <span>🎯 High Score Tracking</span>
+                            <span>📱 Swipe &amp; Arrow Controls</span>
+                        </div>
+                        <button class="btn btn-primary" data-play-game="2048" type="button">
+                            <span>PLAY 2048</span>
+                            <span class="btn-arrow">➔</span>
+                        </button>
+                    </article>
+
+                    <!-- Game Card 5: Quiz Game -->
+                    <article class="game-card card-quiz">
+                        <div class="card-glow"></div>
+                        <div class="card-badge badge-purple">TRIVIA CHALLENGE</div>
+                        <div class="card-icon-wrapper">
+                            <span class="game-avatar">🧠</span>
+                        </div>
+                        <h3 class="card-title">Quiz Game</h3>
+                        <p class="card-desc">
+                            Test your gaming, tech, and sci-fi trivia prowess under pressure! Answer rapid-fire questions,
+                            maintain accuracy streaks, and climb the knowledge ranks.
+                        </p>
+                        <div class="card-features">
+                            <span>⏱️ 10–20s Timers</span>
+                            <span>📚 6 Categories</span>
+                            <span>🔥 Streak Multipliers</span>
+                        </div>
+                        <button class="btn btn-primary" data-play-game="quiz" type="button">
+                            <span>PLAY QUIZ GAME</span>
+                            <span class="btn-arrow">➔</span>
+                        </button>
+                    </article>
+
+                    <!-- Game Card 6: Typing Speed Test -->
+                    <article class="game-card card-typing">
+                        <div class="card-glow"></div>
+                        <div class="card-badge badge-cyan">SPEED &amp; SKILL</div>
+                        <div class="card-icon-wrapper">
+                            <span class="game-avatar">⌨️</span>
+                        </div>
+                        <h3 class="card-title">Typing Speed Test</h3>
+                        <p class="card-desc">
+                            Benchmark your typing speed and precision under cyber pressure! Track live Words Per Minute (WPM),
+                            accuracy percentages, and character counts in real time.
+                        </p>
+                        <div class="card-features">
+                            <span>⚡ Real-Time WPM &amp; Accuracy</span>
+                            <span>⏱️ 30s &amp; 60s Modes</span>
+                            <span>🎯 Live Error Highlighting</span>
+                        </div>
+                        <button class="btn btn-primary" data-play-game="typing" type="button">
+                            <span>TEST YOUR SPEED</span>
+                            <span class="btn-arrow">➔</span>
+                        </button>
+                    </article>
+
+                    <!-- Game Card 7: Sudoku -->
+                    <article class="game-card card-sudoku">
+                        <div class="card-glow"></div>
+                        <div class="card-badge badge-blue">LOGIC MATRIX</div>
+                        <div class="card-icon-wrapper">
+                            <span class="game-avatar">🧩</span>
+                        </div>
+                        <h3 class="card-title">Sudoku</h3>
+                        <p class="card-desc">
+                            Engage your mind with classic 9×9 Sudoku puzzles featuring customizable difficulty,
+                            candidate pencil notes, collision highlighting, and smart hints!
+                        </p>
+                        <div class="card-features">
+                            <span>🌟 3 Difficulty Levels</span>
+                            <span>✏️ Candidate Pencil Notes</span>
+                            <span>💡 Smart Hints &amp; Undo</span>
+                        </div>
+                        <button class="btn btn-primary" data-play-game="sudoku" type="button">
+                            <span>PLAY SUDOKU</span>
+                            <span class="btn-arrow">➔</span>
+                        </button>
+                    </article>
+
+                    <!-- Game Card 8: Memory Match -->
+                    <article class="game-card card-memory">
+                        <div class="card-glow"></div>
+                        <div class="card-badge badge-pink">PATTERN MEMORY</div>
+                        <div class="card-icon-wrapper">
+                            <span class="game-avatar">🎴</span>
+                        </div>
+                        <h3 class="card-title">Memory Match</h3>
+                        <p class="card-desc">
+                            Flip and match pairs of glowing cyber glyphs! Train your visual recall against the clock
+                            and aim for a flawless 3-star rating with minimal moves.
+                        </p>
+                        <div class="card-features">
+                            <span>🃏 3D Card Flip Animations</span>
+                            <span>⏱️ Timer &amp; Move Counter</span>
+                            <span>⭐ 3-Star Rating System</span>
+                        </div>
+                        <button class="btn btn-primary" data-play-game="memory" type="button">
+                            <span>PLAY MEMORY MATCH</span>
+                            <span class="btn-arrow">➔</span>
+                        </button>
+                    </article>
+
+                    <!-- Game Card 9: Car Racing -->
+                    <article class="game-card card-racing">
+                        <div class="card-glow"></div>
+                        <div class="card-badge badge-red">ARCADE ACTION</div>
+                        <div class="card-icon-wrapper">
+                            <span class="game-avatar">🏎️</span>
+                        </div>
+                        <h3 class="card-title">Car Racing</h3>
+                        <p class="card-desc">
+                            High-speed neon highway racing featuring Endless Survival and Time Challenge modes!
+                            Weave through traffic lanes, trigger turbo boosts, and set distance records.
+                        </p>
+                        <div class="card-features">
+                            <span>🏁 Endless &amp; Time Challenge</span>
+                            <span>⚡ Progressive Traffic Speed</span>
+                            <span>📱 Keyboard &amp; Touch Pedals</span>
+                        </div>
+                        <button class="btn btn-primary" data-play-game="racing" type="button">
+                            <span>PLAY RACING</span>
                             <span class="btn-arrow">➔</span>
                         </button>
                     </article>
@@ -510,6 +712,991 @@
                 </div>
             </section>
 
+
+            <!-- VIEW 4: 2048 (5×5 GRID) -->
+            <section id="view-2048" class="view-section hidden">
+                <div class="game-header-bar">
+                    <button class="btn btn-secondary btn-home-nav" type="button">
+                        <span>🏠 Home</span>
+                    </button>
+                    <h2 class="game-header-title">2048 CYBER (5×5)</h2>
+                    <button class="btn btn-secondary" data-rules-for="2048" type="button">
+                        <span>ℹ️ How to Play</span>
+                    </button>
+                </div>
+
+                <!-- Info Pill Banner -->
+                <div class="info-pill-banner">
+                    5×5 Cyber Matrix | Join matching numbers to reach 2048!
+                </div>
+
+                <!-- Scoreboard -->
+                <div class="scoreboard-container">
+                    <div class="score-card player-card">
+                        <span class="score-name">SCORE</span>
+                        <span id="game2048-score" class="score-digits">0</span>
+                    </div>
+                    <div class="score-card best-card">
+                        <span class="score-name">BEST</span>
+                        <span id="game2048-best" class="score-digits">0</span>
+                    </div>
+                    <div class="score-card tile-card">
+                        <span class="score-name">HIGHEST TILE</span>
+                        <span id="game2048-highest" class="score-digits">2</span>
+                    </div>
+                </div>
+
+                <!-- Game Board Wrapper & Overlays -->
+                <div class="board-wrapper game2048-wrapper">
+                    <!-- 5x5 Grid Board (25 Cells rendered dynamically) -->
+                    <div id="game2048-board" class="game2048-board" role="grid" aria-label="2048 5x5 Board">
+                        <!-- Dynamic cells rendered by Game2048 -->
+                    </div>
+
+                    <!-- Win Overlay -->
+                    <div id="game2048-win-overlay" class="game-modal-overlay hidden">
+                        <div class="modal-card result-dialog">
+                            <h3 class="result-title result-win">🏆 2048 ACHIEVED!</h3>
+                            <p class="result-message">Outstanding! You unlocked the legendary 2048 tile on the 5×5 grid!</p>
+                            <div class="modal-actions">
+                                <button id="game2048-keep-going-btn" class="btn btn-accent" type="button">
+                                    <span>Keep Going</span>
+                                    <span class="btn-arrow">➔</span>
+                                </button>
+                                <button id="game2048-win-restart-btn" class="btn btn-primary" type="button">
+                                    <span>🔄 Play Again</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Over Overlay -->
+                    <div id="game2048-gameover-overlay" class="game-modal-overlay hidden">
+                        <div class="modal-card result-dialog">
+                            <h3 class="result-title result-lose">💀 GAME OVER</h3>
+                            <p id="game2048-gameover-msg" class="result-message">No more moves possible on the 5×5 matrix.</p>
+                            <div class="modal-actions">
+                                <button id="game2048-gameover-restart-btn" class="btn btn-primary" type="button">
+                                    <span>🔄 Try Again</span>
+                                </button>
+                                <button class="btn btn-secondary btn-home-nav" type="button">
+                                    <span>🏠 Home</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Controls Toolbar -->
+                <div class="game-action-toolbar">
+                    <button id="game2048-undo-btn" class="btn btn-secondary" type="button" disabled title="Undo last move">
+                        <span>↩️ Undo Move</span>
+                    </button>
+                    <button id="game2048-restart-btn" class="btn btn-primary" type="button">
+                        <span>🔄 New Game</span>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- VIEW 5: MEMORY MATCH -->
+            <section id="view-memory" class="view-section hidden">
+                <div class="game-header-bar">
+                    <button class="btn btn-secondary btn-home-nav" type="button">
+                        <span>🏠 Home</span>
+                    </button>
+                    <h2 class="game-header-title">MEMORY MATCH</h2>
+                    <button class="btn btn-secondary" data-rules-for="memory" type="button">
+                        <span>ℹ️ How to Play</span>
+                    </button>
+                </div>
+
+                <!-- Info Pill Banner -->
+                <div class="info-pill-banner">
+                    Cyber Memory Matrix | Match all glyph pairs with minimal moves!
+                </div>
+
+                <!-- Difficulty Selector Dashboard -->
+                <div class="game-dashboard">
+                    <div class="setting-group">
+                        <label class="setting-label">Difficulty:</label>
+                        <div class="button-toggle-group">
+                            <button id="memory-diff-easy" class="toggle-btn" type="button">Easy (12)</button>
+                            <button id="memory-diff-medium" class="toggle-btn active" type="button">Medium (16)</button>
+                            <button id="memory-diff-hard" class="toggle-btn" type="button">Hard (24)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scoreboard -->
+                <div class="scoreboard-container">
+                    <div class="score-card player-card">
+                        <span class="score-name">MOVES</span>
+                        <span id="memory-moves" class="score-digits">0</span>
+                    </div>
+                    <div class="score-card opponent-card">
+                        <span class="score-name">MATCHED</span>
+                        <span id="memory-pairs" class="score-digits">0 / 8</span>
+                    </div>
+                    <div class="score-card tile-card">
+                        <span class="score-name">TIME</span>
+                        <span id="memory-timer" class="score-digits">00:00</span>
+                    </div>
+                    <div class="score-card best-card">
+                        <span class="score-name">BEST MOVES</span>
+                        <span id="memory-best" class="score-digits">--</span>
+                    </div>
+                </div>
+
+                <!-- Game Board Wrapper & Overlays -->
+                <div class="board-wrapper memory-wrapper">
+                    <!-- Cards Grid (Dynamic cells rendered by MemoryGame) -->
+                    <div id="memory-board" class="memory-grid" role="grid" aria-label="Memory Match Cards Grid">
+                        <!-- Dynamic cards rendered by JS -->
+                    </div>
+
+                    <!-- Win Overlay -->
+                    <div id="memory-win-overlay" class="game-modal-overlay hidden">
+                        <div class="modal-card result-dialog">
+                            <h3 class="result-title result-win">🏆 MATRIX SYNCHRONIZED!</h3>
+                            <div id="memory-win-stars" class="memory-stars-display" aria-label="3 out of 3 stars">⭐⭐⭐</div>
+                            <p id="memory-win-msg" class="result-message">
+                                Completed Medium in 14 moves!<br>Elapsed Time: 00:42
+                            </p>
+                            <div class="modal-actions">
+                                <button id="memory-win-play-again" class="btn btn-primary" type="button">
+                                    <span>🔄 Play Again</span>
+                                </button>
+                                <button class="btn btn-secondary btn-home-nav" type="button">
+                                    <span>🏠 Home</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Controls Toolbar -->
+                <div class="game-action-toolbar">
+                    <button id="memory-restart-btn" class="btn btn-secondary" type="button" title="Restart this match layout">
+                        <span>🔄 Restart Match</span>
+                    </button>
+                    <button id="memory-shuffle-btn" class="btn btn-primary" type="button" title="Generate a fresh random shuffle">
+                        <span>🔀 New Shuffle</span>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- VIEW 6: QUIZ GAME (CYBER TRIVIA CHALLENGE) -->
+            <section id="view-quiz" class="view-section hidden">
+                <!-- SCREEN 1: QUIZ SETUP SCREEN -->
+                <div id="quiz-setup-screen" class="quiz-screen">
+                    <div class="game-header-bar">
+                        <button class="btn btn-secondary btn-home-nav" type="button">
+                            <span>🏠 Home</span>
+                        </button>
+                        <h2 class="game-header-title">CYBER TRIVIA CHALLENGE</h2>
+                        <button class="btn btn-secondary" data-rules-for="quiz" type="button">
+                            <span>ℹ️ How to Play</span>
+                        </button>
+                    </div>
+
+                    <!-- Info Pill Banner -->
+                    <div class="info-pill-banner">
+                        🧠 Cyber Trivia Nexus | 800 Questions across 6 Tech &amp; Science Disciplines!
+                    </div>
+
+                    <!-- High Score Dashboard -->
+                    <div class="scoreboard-container">
+                        <div class="score-card player-card">
+                            <span class="score-name">QUIZ HIGH SCORE</span>
+                            <span id="quiz-setup-highscore" class="score-digits">0</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-setup-container">
+                        <!-- Category Selection -->
+                        <div class="setting-group quiz-setting-group">
+                            <label class="setting-label" for="quiz-category-select">Select Category:</label>
+
+                            <!-- Visual Category Selector Grid (Pills) -->
+                            <div class="quiz-categories-grid" role="group" aria-label="Select Quiz Category">
+                                <button class="quiz-category-pill toggle-btn active" data-quiz-category="all" type="button">
+                                    <span class="pill-icon">🌐</span>
+                                    <span class="pill-text">All Categories</span>
+                                    <span class="pill-count">(800)</span>
+                                </button>
+                                <button class="quiz-category-pill toggle-btn" data-quiz-category="General Knowledge" type="button">
+                                    <span class="pill-icon">🌍</span>
+                                    <span class="pill-text">General Knowledge</span>
+                                    <span class="pill-count">(50)</span>
+                                </button>
+                                <button class="quiz-category-pill toggle-btn" data-quiz-category="Science" type="button">
+                                    <span class="pill-icon">🔬</span>
+                                    <span class="pill-text">Science</span>
+                                    <span class="pill-count">(50)</span>
+                                </button>
+                                <button class="quiz-category-pill toggle-btn" data-quiz-category="Technology" type="button">
+                                    <span class="pill-icon">💻</span>
+                                    <span class="pill-text">Technology</span>
+                                    <span class="pill-count">(50)</span>
+                                </button>
+                                <button class="quiz-category-pill toggle-btn" data-quiz-category="Computer Programming" type="button">
+                                    <span class="pill-icon">⚡</span>
+                                    <span class="pill-text">Computer Programming</span>
+                                    <span class="pill-count">(50)</span>
+                                </button>
+                                <button class="quiz-category-pill toggle-btn" data-quiz-category="Sports" type="button">
+                                    <span class="pill-icon">🏏</span>
+                                    <span class="pill-text">Sports</span>
+                                    <span class="pill-count">(550)</span>
+                                </button>
+                                <button class="quiz-category-pill toggle-btn" data-quiz-category="Mathematics" type="button">
+                                    <span class="pill-icon">📐</span>
+                                    <span class="pill-text">Mathematics</span>
+                                    <span class="pill-count">(50)</span>
+                                </button>
+                            </div>
+
+                            <!-- Native Category Select Dropdown (for accessibility/mobile) -->
+                            <select id="quiz-category-select" class="form-select quiz-category-select" aria-label="Choose Category">
+                                <option value="all" selected>All Categories (800 Questions)</option>
+                                <option value="General Knowledge">General Knowledge (50 Questions)</option>
+                                <option value="Science">Science (50 Questions)</option>
+                                <option value="Technology">Technology (50 Questions)</option>
+                                <option value="Computer Programming">Computer Programming (50 Questions)</option>
+                                <option value="Sports">Sports (550 Questions)</option>
+                                <option value="Mathematics">Mathematics (50 Questions)</option>
+                            </select>
+                        </div>
+
+                        <!-- Difficulty Selection -->
+                        <div class="setting-group quiz-setting-group">
+                            <label class="setting-label">Select Difficulty:</label>
+                            <div class="button-toggle-group quiz-diff-group" role="group" aria-label="Select Difficulty Level">
+                                <button class="toggle-btn quiz-diff-btn" data-quiz-diff="easy" type="button">
+                                    <span class="diff-title">Easy</span>
+                                    <span class="diff-sub">20s • 100 pts</span>
+                                </button>
+                                <button class="toggle-btn quiz-diff-btn active" data-quiz-diff="medium" type="button">
+                                    <span class="diff-title">Medium</span>
+                                    <span class="diff-sub">15s • 150 pts</span>
+                                </button>
+                                <button class="toggle-btn quiz-diff-btn" data-quiz-diff="hard" type="button">
+                                    <span class="diff-title">Hard</span>
+                                    <span class="diff-sub">10s • 200 pts</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Action Toolbar -->
+                        <div class="game-action-toolbar quiz-setup-toolbar">
+                            <button id="quiz-start-btn" class="btn btn-primary btn-start-quiz" type="button">
+                                <span>🚀 START QUIZ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 2: QUIZ PLAYING SCREEN -->
+                <div id="quiz-play-screen" class="quiz-screen hidden">
+                    <div class="game-header-bar">
+                        <button id="quiz-play-home-btn" class="btn btn-secondary btn-home-nav" type="button">
+                            <span>🏠 Home</span>
+                        </button>
+                        <h2 class="game-header-title">CYBER TRIVIA CHALLENGE</h2>
+                        <button class="btn btn-secondary" data-rules-for="quiz" type="button">
+                            <span>ℹ️ How to Play</span>
+                        </button>
+                    </div>
+
+                    <!-- HUD: Question progress, Score, Streak, Timer -->
+                    <div class="scoreboard-container quiz-hud-container">
+                        <div class="score-card quiz-hud-card">
+                            <span class="score-name">QUESTION</span>
+                            <span class="score-digits"><span id="quiz-q-current">1</span> / <span id="quiz-q-total">10</span></span>
+                        </div>
+                        <div class="score-card quiz-hud-card player-card">
+                            <span class="score-name">SCORE</span>
+                            <span id="quiz-score-val" class="score-digits">0</span>
+                        </div>
+                        <div class="score-card quiz-hud-card">
+                            <span class="score-name">STREAK</span>
+                            <span class="score-digits">🔥 <span id="quiz-streak-val">0</span></span>
+                        </div>
+                        <div class="score-card quiz-hud-card">
+                            <span class="score-name">TIMER</span>
+                            <div id="quiz-timer-pill" class="quiz-timer-pill score-digits">
+                                ⏱️ <span id="quiz-timer-val">15</span>s
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category & Difficulty Badges -->
+                    <div class="quiz-badges-bar">
+                        <span id="quiz-badge-category" class="card-badge badge-purple">GENERAL KNOWLEDGE</span>
+                        <span id="quiz-badge-difficulty" class="card-badge badge-cyan">MEDIUM</span>
+                    </div>
+
+                    <!-- Progress Bar Track -->
+                    <div class="quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Round Progress">
+                        <div id="quiz-progress-bar" class="quiz-progress-fill" style="width: 0%;"></div>
+                    </div>
+
+                    <!-- Question Prompt Card -->
+                    <div class="board-wrapper quiz-board-wrapper">
+                        <div id="quiz-question-card" class="quiz-question-card">
+                            <h3 id="quiz-question-text" class="quiz-question-text">Loading question prompt...</h3>
+                        </div>
+
+                        <!-- 4 Answer Options (A, B, C, D rendered dynamically by QuizGame) -->
+                        <div id="quiz-options-container" class="quiz-options-grid" role="group" aria-label="Quiz Answer Options">
+                            <!-- Injected by QuizGame.renderQuestion() -->
+                        </div>
+
+                        <!-- Explanation & Answer Feedback Banner -->
+                        <div id="quiz-explanation-banner" class="quiz-explanation-banner hidden" role="alert">
+                            <p id="quiz-explanation-text" class="quiz-explanation-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 3: QUIZ RESULTS SCREEN -->
+                <div id="quiz-results-screen" class="quiz-screen hidden">
+                    <div class="game-header-bar">
+                        <button class="btn btn-secondary btn-home-nav" type="button">
+                            <span>🏠 Home</span>
+                        </button>
+                        <h2 class="game-header-title">MISSION DEBRIEF</h2>
+                        <button class="btn btn-secondary" data-rules-for="quiz" type="button">
+                            <span>ℹ️ How to Play</span>
+                        </button>
+                    </div>
+
+                    <div class="board-wrapper quiz-results-wrapper">
+                        <div class="modal-card result-dialog quiz-results-dialog">
+                            <div id="quiz-new-highscore-badge" class="badge-new-highscore hidden">🏆 NEW HIGH SCORE!</div>
+                            <h3 id="quiz-result-rank" class="result-title result-win">CYBER SAGE</h3>
+
+                            <div class="quiz-final-score-container">
+                                <span class="quiz-score-label">FINAL SCORE</span>
+                                <span id="quiz-final-score" class="score-digits quiz-final-digits">0</span>
+                            </div>
+
+                            <div class="scoreboard-container quiz-results-stats-grid">
+                                <div class="score-card">
+                                    <span class="score-name">CORRECT</span>
+                                    <span id="quiz-result-correct" class="score-digits">0 / 10</span>
+                                </div>
+                                <div class="score-card">
+                                    <span class="score-name">INCORRECT</span>
+                                    <span id="quiz-result-incorrect" class="score-digits">0</span>
+                                </div>
+                                <div class="score-card">
+                                    <span class="score-name">ACCURACY</span>
+                                    <span id="quiz-result-accuracy" class="score-digits">0%</span>
+                                </div>
+                                <div class="score-card">
+                                    <span class="score-name">TOTAL TIME</span>
+                                    <span id="quiz-result-time" class="score-digits">0m 00s</span>
+                                </div>
+                            </div>
+
+                            <div class="modal-actions quiz-results-actions">
+                                <button id="quiz-play-again-btn" class="btn btn-primary" type="button">
+                                    <span>🔄 Play Again</span>
+                                </button>
+                                <button id="quiz-results-home-btn" class="btn btn-secondary btn-home-nav" type="button">
+                                    <span>🏠 Home</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- GAME 6: TYPING SPEED TEST                                 -->
+            <!-- ========================================================= -->
+            <section id="view-typing" class="view-section hidden">
+                <!-- SCREEN 1: SETUP SCREEN -->
+                <div id="typing-setup-screen" class="typing-screen">
+                    <div class="game-header-bar">
+                        <button class="btn btn-secondary btn-home-nav" type="button">
+                            <span>🏠 Home</span>
+                        </button>
+                        <h2 class="game-header-title">CYBER TYPING TEST</h2>
+                        <button class="btn btn-secondary" data-rules-for="typing" type="button">
+                            <span>ℹ️ How to Play</span>
+                        </button>
+                    </div>
+
+                    <!-- Info Banner -->
+                    <div class="info-pill-banner">
+                        ⚡ Terminal Overdrive | Benchmark Words Per Minute &amp; Precision under Cyber Pressure!
+                    </div>
+
+                    <!-- Personal Best Dashboard -->
+                    <div class="scoreboard-container typing-stats-container">
+                        <div class="score-card player-card">
+                            <span class="score-name">BEST SPEED</span>
+                            <span id="typing-setup-best-wpm" class="score-digits">0 WPM</span>
+                        </div>
+                        <div class="score-card">
+                            <span class="score-name">BEST ACCURACY</span>
+                            <span id="typing-setup-best-acc" class="score-digits">0%</span>
+                        </div>
+                        <div class="score-card">
+                            <span class="score-name">TESTS COMPLETED</span>
+                            <span id="typing-setup-total-tests" class="score-digits">0</span>
+                        </div>
+                    </div>
+
+                    <div class="typing-setup-container">
+                        <!-- Duration Selection -->
+                        <div class="setting-group typing-setting-group">
+                            <label class="setting-label">Select Test Duration:</label>
+                            <div class="button-toggle-group typing-time-group" role="group" aria-label="Select Test Duration">
+                                <button class="toggle-btn typing-time-btn" data-time="30" type="button">
+                                    <span class="diff-title">30 Seconds</span>
+                                    <span class="diff-sub">Sprint Mode</span>
+                                </button>
+                                <button class="toggle-btn typing-time-btn active" data-time="60" type="button">
+                                    <span class="diff-title">60 Seconds</span>
+                                    <span class="diff-sub">Standard Benchmark</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Difficulty Selection -->
+                        <div class="setting-group typing-setting-group">
+                            <label class="setting-label">Select Difficulty Level:</label>
+                            <div class="button-toggle-group typing-diff-group" role="group" aria-label="Select Difficulty Level">
+                                <button class="toggle-btn typing-diff-btn" data-difficulty="easy" type="button">
+                                    <span class="diff-title">Easy</span>
+                                    <span class="diff-sub">Common Tech Words</span>
+                                </button>
+                                <button class="toggle-btn typing-diff-btn active" data-difficulty="medium" type="button">
+                                    <span class="diff-title">Medium</span>
+                                    <span class="diff-sub">Cyber Lore &amp; Mixed Case</span>
+                                </button>
+                                <button class="toggle-btn typing-diff-btn" data-difficulty="hard" type="button">
+                                    <span class="diff-title">Hard</span>
+                                    <span class="diff-sub">Code &amp; Syntax Symbols</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Action Toolbar -->
+                        <div class="game-action-toolbar typing-setup-toolbar">
+                            <button id="typing-start-btn" class="btn btn-primary btn-start-typing" type="button">
+                                <span>⚡ START TEST</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 2: ACTIVE TEST PLAY SCREEN -->
+                <div id="typing-play-screen" class="typing-screen hidden">
+                    <div class="game-header-bar">
+                        <button class="btn btn-secondary btn-home-nav" type="button">
+                            <span>🏠 Home</span>
+                        </button>
+                        <h2 class="game-header-title">CYBER TYPING TEST</h2>
+                        <button class="btn btn-secondary" data-rules-for="typing" type="button">
+                            <span>ℹ️ How to Play</span>
+                        </button>
+                    </div>
+
+                    <!-- HUD: Timer, Live WPM, Live Accuracy, Progress -->
+                    <div class="scoreboard-container typing-hud-container">
+                        <div class="score-card typing-hud-card">
+                            <span class="score-name">TIME REMAINING</span>
+                            <div class="score-digits">
+                                ⏱️ <span id="typing-timer-display">60s</span>
+                            </div>
+                        </div>
+                        <div class="score-card typing-hud-card player-card">
+                            <span class="score-name">LIVE WPM</span>
+                            <span id="typing-live-wpm" class="score-digits">0</span>
+                        </div>
+                        <div class="score-card typing-hud-card">
+                            <span class="score-name">ACCURACY</span>
+                            <span id="typing-live-accuracy" class="score-digits">100%</span>
+                        </div>
+                        <div class="score-card typing-hud-card">
+                            <span class="score-name">PROGRESS</span>
+                            <span id="typing-live-progress" class="score-digits">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Badges & Passage Info Bar -->
+                    <div class="typing-badges-bar">
+                        <span id="typing-passage-title" class="card-badge badge-purple">CYBER TERMINAL</span>
+                        <span id="typing-badge-difficulty" class="card-badge badge-cyan">MEDIUM</span>
+                    </div>
+
+                    <!-- Typing Passage & Input Area -->
+                    <div class="board-wrapper typing-board-wrapper">
+                        <!-- Passage Display Box -->
+                        <div id="typing-passage-display" class="typing-passage-display" tabindex="0" role="region" aria-label="Typing Passage Text">
+                            <!-- Injected character spans rendered here -->
+                        </div>
+
+                        <!-- Hidden / Transparent Input Buffer (Cross-Platform Mobile & Desktop) -->
+                        <input type="text" id="typing-hidden-input" class="typing-hidden-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Typing input buffer" />
+
+                        <div class="typing-hint-text">
+                            <span>💡 Click passage or type to focus. Press <kbd>Tab</kbd> to restart, <kbd>Esc</kbd> to quit.</span>
+                        </div>
+
+                        <!-- In-Test Controls -->
+                        <div class="game-action-toolbar typing-play-toolbar">
+                            <button id="typing-btn-restart" class="btn btn-secondary" type="button">
+                                <span>🔄 Restart Passage</span>
+                            </button>
+                            <button id="typing-btn-new-passage" class="btn btn-secondary" type="button">
+                                <span>🎲 New Passage</span>
+                            </button>
+                            <button id="typing-btn-quit" class="btn btn-secondary" type="button">
+                                <span>⏹️ End Test</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 3: RESULTS SCREEN -->
+                <div id="typing-results-screen" class="typing-screen hidden">
+                    <div class="game-header-bar">
+                        <button class="btn btn-secondary btn-home-nav" type="button">
+                            <span>🏠 Home</span>
+                        </button>
+                        <h2 class="game-header-title">TERMINAL DEBRIEF</h2>
+                        <button class="btn btn-secondary" data-rules-for="typing" type="button">
+                            <span>ℹ️ How to Play</span>
+                        </button>
+                    </div>
+
+                    <div class="board-wrapper typing-results-wrapper">
+                        <div class="modal-card result-dialog typing-results-dialog">
+                            <div id="typing-result-high-score-banner" class="badge-new-highscore hidden">🏆 NEW BEST WPM RECORD!</div>
+                            <h3 id="typing-result-rating" class="result-title result-win">Terminal Operator</h3>
+                            <div class="typing-badge-wrapper">
+                                <span id="typing-result-badge" class="card-badge badge-cyan">CODE RUNNER</span>
+                            </div>
+
+                            <div class="typing-final-wpm-container">
+                                <span class="typing-score-label">NET SPEED</span>
+                                <div class="typing-final-digits-row">
+                                    <span id="typing-result-wpm" class="score-digits typing-final-digits">0</span>
+                                    <span class="typing-wpm-unit">WPM</span>
+                                </div>
+                            </div>
+
+                            <div class="scoreboard-container typing-results-stats-grid">
+                                <div class="score-card">
+                                    <span class="score-name">GROSS SPEED</span>
+                                    <span id="typing-result-gross-wpm" class="score-digits">0 WPM</span>
+                                </div>
+                                <div class="score-card">
+                                    <span class="score-name">ACCURACY</span>
+                                    <span id="typing-result-accuracy" class="score-digits">100%</span>
+                                </div>
+                                <div class="score-card">
+                                    <span class="score-name">CORRECT CHARS</span>
+                                    <span id="typing-result-chars-correct" class="score-digits">0</span>
+                                </div>
+                                <div class="score-card">
+                                    <span class="score-name">MISTAKES</span>
+                                    <span id="typing-result-chars-incorrect" class="score-digits">0</span>
+                                </div>
+                                <div class="score-card">
+                                    <span class="score-name">TOTAL KEYSTROKES</span>
+                                    <span id="typing-result-total-chars" class="score-digits">0</span>
+                                </div>
+                                <div class="score-card">
+                                    <span class="score-name">TIME TAKEN</span>
+                                    <span id="typing-result-time" class="score-digits">0s</span>
+                                </div>
+                            </div>
+
+                            <div class="modal-actions typing-results-actions">
+                                <button id="typing-btn-play-again" class="btn btn-primary" type="button">
+                                    <span>🔄 Play Again</span>
+                                </button>
+                                <button id="typing-btn-change-mode" class="btn btn-secondary" type="button">
+                                    <span>⚙️ Change Mode</span>
+                                </button>
+                                <button id="typing-btn-home" class="btn btn-secondary btn-home-nav" type="button">
+                                    <span>🏠 Home</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ========================================================= -->
+            <!-- GAME 7: SUDOKU                                            -->
+            <!-- ========================================================= -->
+            <section id="view-sudoku" class="view-section hidden">
+                <div class="game-header-bar">
+                    <button id="sudoku-btn-home" class="btn btn-secondary btn-home-nav" type="button">
+                        <span>🏠 Home</span>
+                    </button>
+                    <h2 class="game-header-title">SUDOKU</h2>
+                    <button class="btn btn-secondary" data-rules-for="sudoku" type="button">
+                        <span>ℹ️ How to Play</span>
+                    </button>
+                </div>
+
+                <!-- Info Pill Banner -->
+                <div class="info-pill-banner">
+                    Logic Grid Matrix | Fill every row, column, and 3×3 box with digits 1–9 without repeating!
+                </div>
+
+                <!-- Difficulty Selector Dashboard -->
+                <div class="game-dashboard sudoku-dashboard">
+                    <div class="setting-group">
+                        <label class="setting-label">Difficulty:</label>
+                        <div class="button-toggle-group" role="group" aria-label="Select Sudoku Difficulty">
+                            <button id="sudoku-diff-easy" class="toggle-btn sudoku-diff-btn" data-sudoku-diff="easy" type="button">Easy</button>
+                            <button id="sudoku-diff-medium" class="toggle-btn sudoku-diff-btn active" data-sudoku-diff="medium" type="button">Medium</button>
+                            <button id="sudoku-diff-hard" class="toggle-btn sudoku-diff-btn" data-sudoku-diff="hard" type="button">Hard</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scoreboard / HUD -->
+                <div class="scoreboard-container sudoku-hud">
+                    <div class="score-card">
+                        <span class="score-name">DIFFICULTY</span>
+                        <span id="sudoku-badge-difficulty" class="score-digits">MEDIUM</span>
+                    </div>
+                    <div class="score-card opponent-card">
+                        <span class="score-name">MISTAKES</span>
+                        <span id="sudoku-mistakes-val" class="score-digits">0 / 3</span>
+                    </div>
+                    <div class="score-card tile-card">
+                        <span class="score-name">HINTS LEFT</span>
+                        <span id="sudoku-hints-val" class="score-digits">3</span>
+                    </div>
+                    <div class="score-card player-card">
+                        <span class="score-name">TIME</span>
+                        <span id="sudoku-timer" class="score-digits">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Main Sudoku Workspace: 9x9 Board + Control Pad -->
+                <div class="sudoku-workspace">
+                    <!-- 9x9 Board Wrapper & Pause Overlay -->
+                    <div class="board-wrapper sudoku-board-wrapper">
+                        <div id="sudoku-board" class="sudoku-board" role="grid" aria-label="9 by 9 Sudoku Puzzle Grid" tabindex="0">
+                            <!-- 81 Sudoku grid cells rendered dynamically by SudokuGame -->
+                        </div>
+
+                        <!-- Pause Overlay (masks board during pause) -->
+                        <div id="sudoku-pause-overlay" class="canvas-overlay sudoku-pause-overlay hidden">
+                            <div class="overlay-inner">
+                                <span class="overlay-icon">⏸️</span>
+                                <h3>GAME PAUSED</h3>
+                                <p>Grid locked while paused. Press Resume to continue solving.</p>
+                                <button id="sudoku-overlay-resume-btn" class="btn btn-primary" type="button">RESUME</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side / Bottom Control Panel -->
+                    <div class="sudoku-controls-panel">
+                        <!-- Tool Action Buttons -->
+                        <div class="sudoku-tools-grid" role="group" aria-label="Sudoku Board Tools">
+                            <button id="sudoku-btn-undo" class="btn btn-secondary sudoku-tool-btn" type="button" title="Undo last move (U)">
+                                <span class="sudoku-tool-icon">↩️</span>
+                                <span class="sudoku-tool-label">Undo</span>
+                            </button>
+                            <button id="sudoku-btn-erase" class="btn btn-secondary sudoku-tool-btn" type="button" title="Erase selected cell (Backspace)">
+                                <span class="sudoku-tool-icon">🧹</span>
+                                <span class="sudoku-tool-label">Erase</span>
+                            </button>
+                            <button id="sudoku-btn-pencil" class="btn btn-secondary sudoku-tool-btn" type="button" aria-pressed="false" title="Toggle candidate pencil notes (P)">
+                                <span class="sudoku-tool-icon">✏️</span>
+                                <span class="sudoku-tool-label">Pencil</span>
+                                <span id="sudoku-pencil-status" class="sudoku-pencil-badge">OFF</span>
+                            </button>
+                            <button id="sudoku-btn-hint" class="btn btn-secondary sudoku-tool-btn" type="button" title="Reveal correct digit for selected cell (H)">
+                                <span class="sudoku-tool-icon">💡</span>
+                                <span class="sudoku-tool-label">Hint</span>
+                            </button>
+                        </div>
+
+                        <!-- Number Input Keypad (1-9) -->
+                        <div class="sudoku-keypad" role="group" aria-label="Sudoku Number Input Keypad 1 to 9">
+                            <button id="sudoku-num-1" class="sudoku-num-btn" data-sudoku-digit="1" type="button" aria-label="Digit 1">
+                                <span class="sudoku-num-digit">1</span>
+                                <span id="sudoku-digit-count-1" class="sudoku-num-count"></span>
+                            </button>
+                            <button id="sudoku-num-2" class="sudoku-num-btn" data-sudoku-digit="2" type="button" aria-label="Digit 2">
+                                <span class="sudoku-num-digit">2</span>
+                                <span id="sudoku-digit-count-2" class="sudoku-num-count"></span>
+                            </button>
+                            <button id="sudoku-num-3" class="sudoku-num-btn" data-sudoku-digit="3" type="button" aria-label="Digit 3">
+                                <span class="sudoku-num-digit">3</span>
+                                <span id="sudoku-digit-count-3" class="sudoku-num-count"></span>
+                            </button>
+                            <button id="sudoku-num-4" class="sudoku-num-btn" data-sudoku-digit="4" type="button" aria-label="Digit 4">
+                                <span class="sudoku-num-digit">4</span>
+                                <span id="sudoku-digit-count-4" class="sudoku-num-count"></span>
+                            </button>
+                            <button id="sudoku-num-5" class="sudoku-num-btn" data-sudoku-digit="5" type="button" aria-label="Digit 5">
+                                <span class="sudoku-num-digit">5</span>
+                                <span id="sudoku-digit-count-5" class="sudoku-num-count"></span>
+                            </button>
+                            <button id="sudoku-num-6" class="sudoku-num-btn" data-sudoku-digit="6" type="button" aria-label="Digit 6">
+                                <span class="sudoku-num-digit">6</span>
+                                <span id="sudoku-digit-count-6" class="sudoku-num-count"></span>
+                            </button>
+                            <button id="sudoku-num-7" class="sudoku-num-btn" data-sudoku-digit="7" type="button" aria-label="Digit 7">
+                                <span class="sudoku-num-digit">7</span>
+                                <span id="sudoku-digit-count-7" class="sudoku-num-count"></span>
+                            </button>
+                            <button id="sudoku-num-8" class="sudoku-num-btn" data-sudoku-digit="8" type="button" aria-label="Digit 8">
+                                <span class="sudoku-num-digit">8</span>
+                                <span id="sudoku-digit-count-8" class="sudoku-num-count"></span>
+                            </button>
+                            <button id="sudoku-num-9" class="sudoku-num-btn" data-sudoku-digit="9" type="button" aria-label="Digit 9">
+                                <span class="sudoku-num-digit">9</span>
+                                <span id="sudoku-digit-count-9" class="sudoku-num-count"></span>
+                            </button>
+                        </div>
+
+                        <p class="sudoku-key-hint">
+                            💡 Click a cell or use Arrow keys / WASD, keys <kbd>1–9</kbd> to fill, <kbd>P</kbd> Pencil, <kbd>H</kbd> Hint, <kbd>U</kbd> Undo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bottom Action Controls Toolbar -->
+                <div class="game-action-toolbar sudoku-action-toolbar">
+                    <button id="sudoku-btn-pause" class="btn btn-secondary" type="button">
+                        <span>⏸ Pause</span>
+                    </button>
+                    <button id="sudoku-btn-resume" class="btn btn-primary hidden" type="button">
+                        <span>▶ Resume</span>
+                    </button>
+                    <button id="sudoku-btn-restart" class="btn btn-secondary" type="button" title="Reset current puzzle back to initial clues">
+                        <span>🔄 Restart</span>
+                    </button>
+                    <button id="sudoku-btn-new" class="btn btn-primary" type="button" title="Generate a brand new puzzle">
+                        <span>🎲 New Game</span>
+                    </button>
+                </div>
+
+                <!-- Game Completion / Victory Overlay -->
+                <div id="sudoku-win-overlay" class="game-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sudoku-win-title">
+                    <div class="modal-card result-dialog sudoku-win-dialog">
+                        <div id="sudoku-new-record-badge" class="badge-new-highscore hidden">🏆 NEW BEST TIME RECORD!</div>
+                        <h3 id="sudoku-win-title" class="result-title result-win">🏆 PUZZLE SOLVED!</h3>
+                        <p id="sudoku-win-msg" class="result-message">
+                            Logic grid synchronized! You solved the Sudoku puzzle.
+                        </p>
+
+                        <div class="scoreboard-container sudoku-win-stats">
+                            <div class="score-card">
+                                <span class="score-name">DIFFICULTY</span>
+                                <span id="sudoku-win-difficulty" class="score-digits">MEDIUM</span>
+                            </div>
+                            <div class="score-card player-card">
+                                <span class="score-name">TIME</span>
+                                <span id="sudoku-win-time" class="score-digits">00:00</span>
+                            </div>
+                            <div class="score-card">
+                                <span class="score-name">MISTAKES</span>
+                                <span id="sudoku-win-mistakes" class="score-digits">0</span>
+                            </div>
+                            <div class="score-card">
+                                <span class="score-name">HINTS USED</span>
+                                <span id="sudoku-win-hints" class="score-digits">0</span>
+                            </div>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button id="sudoku-win-play-again" class="btn btn-primary" type="button">
+                                <span>🎲 New Puzzle</span>
+                            </button>
+                            <button class="btn btn-secondary btn-home-nav" type="button">
+                                <span>🏠 Home</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ========================================================= -->
+            <!-- GAME 9: CAR RACING                                        -->
+            <!-- ========================================================= -->
+            <section id="view-racing" class="view-section hidden">
+                <div class="game-header-bar">
+                    <button id="racing-btn-home" class="btn btn-secondary btn-home-nav" type="button">
+                        <span>🏠 Home</span>
+                    </button>
+                    <h2 class="game-header-title">CAR RACING</h2>
+                    <button id="racing-btn-rules" class="btn btn-secondary" data-rules-for="racing" type="button">
+                        <span>ℹ️ How to Play</span>
+                    </button>
+                </div>
+
+                <!-- Info Pill Banner -->
+                <div class="info-pill-banner">
+                    Neon Highway Velocity | Dodge oncoming traffic, hit turbo boost, and chase highway records!
+                </div>
+
+                <!-- Mode Selector Dashboard -->
+                <div class="game-dashboard racing-dashboard">
+                    <div class="setting-group">
+                        <label class="setting-label">Race Mode:</label>
+                        <div class="button-toggle-group racing-mode-group" role="group" aria-label="Select Car Racing Mode">
+                            <button id="racing-mode-endless" class="toggle-btn racing-mode-btn active" data-racing-mode="endless" type="button" aria-pressed="true">
+                                <span class="racing-mode-title">Endless Survival</span>
+                                <span class="racing-mode-meta">Unlimited Run</span>
+                            </button>
+                            <button id="racing-mode-challenge" class="toggle-btn racing-mode-btn" data-racing-mode="challenge" type="button" aria-pressed="false">
+                                <span class="racing-mode-title">Time Challenge</span>
+                                <span class="racing-mode-meta">01:50 (1 minute 50 seconds)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Racing HUD / Telemetry Cards -->
+                <div class="scoreboard-container racing-hud">
+                    <div class="score-card player-card">
+                        <span class="score-name">SCORE</span>
+                        <span id="racing-score" class="score-digits">0</span>
+                    </div>
+                    <div class="score-card">
+                        <span class="score-name">DISTANCE</span>
+                        <span id="racing-distance" class="score-digits">0 m</span>
+                    </div>
+                    <div class="score-card">
+                        <span class="score-name">SPEED</span>
+                        <span id="racing-speed" class="score-digits">0 km/h</span>
+                    </div>
+                    <div class="score-card tile-card">
+                        <span class="score-name">LEVEL</span>
+                        <span id="racing-level" class="score-digits">1</span>
+                    </div>
+                    <div class="score-card highlight-glow">
+                        <span id="racing-best-label" class="score-name">🏆 BEST SCORE</span>
+                        <span id="racing-best-score" class="score-digits">0</span>
+                    </div>
+                    <div id="racing-timer-card" class="score-card racing-timer-card hidden">
+                        <span class="score-name">TIME LEFT</span>
+                        <span id="racing-timer" class="score-digits">01:50</span>
+                    </div>
+                </div>
+
+                <!-- Racing Arena & Overlays -->
+                <div class="board-wrapper racing-workspace">
+                    <div class="canvas-container racing-canvas-container">
+                        <canvas id="racing-canvas" width="400" height="600" aria-label="Car Racing Highway Canvas" tabindex="0"></canvas>
+
+                        <!-- Start Overlay -->
+                        <div id="racing-start-overlay" class="canvas-overlay racing-overlay">
+                            <div class="overlay-inner">
+                                <span class="overlay-icon">🏎️</span>
+                                <h3>CAR RACING</h3>
+                                <p>Weave through cyber highway traffic, boost past rivals, and avoid collisions!</p>
+                                <p class="key-hint">Use Arrow Keys, WASD, or Touch Pedals below</p>
+                                <button id="racing-overlay-start-btn" class="btn btn-primary btn-large" type="button">START RACE</button>
+                            </div>
+                        </div>
+
+                        <!-- Pause Overlay -->
+                        <div id="racing-pause-overlay" class="canvas-overlay racing-overlay hidden">
+                            <div class="overlay-inner">
+                                <span class="overlay-icon">⏸️</span>
+                                <h3>RACE PAUSED</h3>
+                                <p>Engines idling. Press Resume or Spacebar to get back on the highway.</p>
+                                <div class="modal-actions">
+                                    <button id="racing-overlay-resume-btn" class="btn btn-primary" type="button">RESUME</button>
+                                    <button id="racing-pause-home-btn" class="btn btn-secondary btn-home-nav" type="button">🏠 Home</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Game Over Overlay -->
+                        <div id="racing-gameover-overlay" class="canvas-overlay racing-overlay hidden">
+                            <div class="overlay-inner racing-gameover-inner">
+                                <h3 id="racing-gameover-title" class="result-title result-lose">GAME OVER!</h3>
+                                <div id="racing-new-record-badge" class="high-score-banner hidden">
+                                    🌟 NEW HIGH SCORE! 🌟
+                                </div>
+                                <div class="racing-gameover-stats">
+                                    <div class="racing-final-stat">
+                                        <span class="racing-final-label">Final Score</span>
+                                        <strong id="racing-final-score" class="highlight-cyan">0</strong>
+                                    </div>
+                                    <div class="racing-final-stat">
+                                        <span class="racing-final-label">Distance Travelled</span>
+                                        <strong id="racing-final-distance" class="highlight-cyan">0 m</strong>
+                                    </div>
+                                    <div class="racing-final-stat">
+                                        <span id="racing-final-best-label" class="racing-final-label">Best Score</span>
+                                        <strong id="racing-final-best" class="highlight-cyan">0</strong>
+                                    </div>
+                                </div>
+                                <div class="modal-actions">
+                                    <button id="racing-play-again-btn" class="btn btn-primary" type="button">Play Again</button>
+                                    <button id="racing-gameover-home-btn" class="btn btn-secondary btn-home-nav" type="button">🏠 Home</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile & Touch Controls (Steering + Boost/Brake Pedals) -->
+                    <div class="racing-touch-controls" aria-label="Car Racing Mobile Controls">
+                        <div class="racing-steer-controls" role="group" aria-label="Steering Controls">
+                            <button id="racing-btn-left" class="btn btn-secondary racing-control-btn racing-steer-btn" type="button" aria-label="Steer Left">
+                                <span aria-hidden="true">◀</span>
+                                <span>Steer Left</span>
+                            </button>
+                            <button id="racing-btn-right" class="btn btn-secondary racing-control-btn racing-steer-btn" type="button" aria-label="Steer Right">
+                                <span>Steer Right</span>
+                                <span aria-hidden="true">▶</span>
+                            </button>
+                        </div>
+                        <div class="racing-pedal-controls" role="group" aria-label="Speed Pedals">
+                            <button id="racing-btn-brake" class="btn btn-secondary racing-control-btn racing-pedal-btn racing-pedal-brake" type="button" aria-label="Brake">
+                                <span aria-hidden="true">🛑</span>
+                                <span>Brake</span>
+                            </button>
+                            <button id="racing-btn-boost" class="btn btn-primary racing-control-btn racing-pedal-btn racing-pedal-boost" type="button" aria-label="Boost">
+                                <span aria-hidden="true">⚡</span>
+                                <span>Boost</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Action Controls Toolbar -->
+                <div class="game-action-toolbar racing-action-toolbar">
+                    <button id="racing-start-btn" class="btn btn-primary" type="button">
+                        <span>▶ Start Race</span>
+                    </button>
+                    <button id="racing-pause-btn" class="btn btn-secondary hidden" type="button">
+                        <span>⏸ Pause</span>
+                    </button>
+                    <button id="racing-resume-btn" class="btn btn-primary hidden" type="button">
+                        <span>▶ Resume</span>
+                    </button>
+                    <button id="racing-restart-btn" class="btn btn-secondary" type="button">
+                        <span>🔄 Restart</span>
+                    </button>
+                </div>
+            </section>
+
         </main>
 
         <!-- GLOBAL FOOTER -->
@@ -555,7 +1742,7 @@
         <div id="modal-stats" class="game-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="stats-title">
             <div class="modal-card modal-large">
                 <h3 id="stats-title" class="modal-heading">📊 MY GAME CENTRE — ALL-TIME STATS</h3>
-                <div id="stats-content" class="stats-overview-grid">
+                <div id="stats-content" class="stats-overview-grid" tabindex="0" role="region" aria-label="Game Statistics">
                     <!-- Dynamic stats content inserted here -->
                 </div>
                 <div class="modal-actions">
@@ -878,6 +2065,15 @@
     <script src="js/tictactoe.js"></script>
     <script src="js/snake.js"></script>
     <script src="js/rps.js"></script>
+    <script src="js/game2048.js"></script>
+    <script src="js/memory.js"></script>
+    <script src="js/quiz-data.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/typing-data.js"></script>
+    <script src="js/typing.js"></script>
+    <script src="js/sudoku-data.js"></script>
+    <script src="js/sudoku.js"></script>
+    <script src="js/racing.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
