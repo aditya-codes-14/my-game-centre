@@ -5,6 +5,11 @@
  */
 
 const TicTacToe = {
+    // Common Game Lifecycle Identity
+    id: 'tictactoe',
+    name: 'Advanced Tic-Tac-Toe',
+    initialized: false,
+
     // Game configuration
     size: 3,
     winLength: 3,
@@ -16,12 +21,61 @@ const TicTacToe = {
     gameActive: false,
     moveCount: 0,
     isAiThinking: false,
+    isPaused: false,
+    aiTimeoutId: null,
     winningCells: [],
     
     // DOM elements cache
     elements: {},
 
+    // Standard Game Lifecycle Interface
+    start(options = {}) {
+        this.resetGame(true);
+    },
+
+    pause() {
+        this.isPaused = true;
+        if (window.EventBus) {
+            EventBus.emit('game:pause', { gameId: 'tictactoe' });
+        }
+    },
+
+    resume() {
+        this.isPaused = false;
+        if (window.EventBus) {
+            EventBus.emit('game:resume', { gameId: 'tictactoe' });
+        }
+    },
+
+    reset(playSound = true) {
+        this.resetGame(playSound);
+    },
+
+    cleanup() {
+        if (this.aiTimeoutId) {
+            clearTimeout(this.aiTimeoutId);
+            this.aiTimeoutId = null;
+        }
+        this.isAiThinking = false;
+        this.isPaused = false;
+    },
+
+    isActive() {
+        return Boolean(this.gameActive && this.moveCount > 0);
+    },
+
+    isPaused() {
+        return Boolean(this.isPaused);
+    },
+
+    getScores() {
+        return Storage.getTTTScores(this.mode);
+    },
+
     init() {
+        if (this.initialized) return;
+        this.initialized = true;
+
         this.cacheElements();
         this.bindEvents();
         this.loadScores();
@@ -216,6 +270,11 @@ const TicTacToe = {
     },
 
     resetGame(playSound = true) {
+        if (this.aiTimeoutId) {
+            clearTimeout(this.aiTimeoutId);
+            this.aiTimeoutId = null;
+        }
+        this.isPaused = false;
         this.board = Array.from({ length: this.size }, () => Array(this.size).fill(''));
         this.currentPlayer = 'X';
         this.gameActive = true;
@@ -229,6 +288,15 @@ const TicTacToe = {
 
         if (playSound) {
             SoundManager.playClick();
+        }
+
+        if (window.EventBus) {
+            EventBus.emit('game:start', {
+                gameId: 'tictactoe',
+                mode: this.mode,
+                size: this.size,
+                winLength: this.winLength
+            });
         }
     },
 
@@ -286,8 +354,8 @@ const TicTacToe = {
     },
 
     handleCellClick(r, c) {
-        // Validation: must be active, empty cell, and not waiting for AI
-        if (!this.gameActive || this.isAiThinking) return;
+        // Validation: must be active, empty cell, not paused, and not waiting for AI
+        if (!this.gameActive || this.isAiThinking || this.isPaused) return;
         if (this.board[r][c] !== '') return;
 
         // In PVC mode, only human moves on 'X'
@@ -328,8 +396,12 @@ const TicTacToe = {
         // If computer's turn in PVC mode
         if (this.mode === 'pvc' && this.currentPlayer === 'O') {
             this.isAiThinking = true;
+            if (this.aiTimeoutId) {
+                clearTimeout(this.aiTimeoutId);
+            }
             // Short realistic thinking delay for smooth UX
-            setTimeout(() => {
+            this.aiTimeoutId = setTimeout(() => {
+                this.aiTimeoutId = null;
                 if (!this.gameActive) return;
                 this.makeAiMove();
             }, 300);
@@ -620,6 +692,10 @@ const TicTacToe = {
     handleGameEnd(outcome, winResult = null) {
         this.gameActive = false;
         this.isAiThinking = false;
+        if (this.aiTimeoutId) {
+            clearTimeout(this.aiTimeoutId);
+            this.aiTimeoutId = null;
+        }
 
         const scores = Storage.getTTTScores(this.mode);
 
@@ -671,6 +747,17 @@ const TicTacToe = {
         // Save scores & update DOM
         Storage.saveTTTScores(this.mode, scores);
         this.loadScores();
+
+        if (window.EventBus) {
+            EventBus.emit('game:end', {
+                gameId: 'tictactoe',
+                mode: this.mode,
+                outcome,
+                winner: winResult ? winResult.winner : null,
+                size: this.size,
+                winLength: this.winLength
+            });
+        }
 
         // Update turn indicator with final match status
         this.elements.turnIndicator.innerHTML = `<span class="match-over-badge">MATCH OVER</span>`;

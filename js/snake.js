@@ -5,6 +5,11 @@
  */
 
 const SnakeGame = {
+    // Common Game Lifecycle Identity
+    id: 'snake',
+    name: 'Snake Arcade',
+    initialized: false,
+
     // Canvas & Grid settings
     canvas: null,
     ctx: null,
@@ -35,7 +40,49 @@ const SnakeGame = {
     // DOM Elements
     elements: {},
 
+    // Standard Game Lifecycle Interface
+    start(options = {}) {
+        this.startGame();
+    },
+
+    pause() {
+        this.pauseGame();
+    },
+
+    resume() {
+        this.resumeGame();
+    },
+
+    reset(playSound = true) {
+        this.resetGame(playSound);
+    },
+
+    cleanup() {
+        if (this.isRunning && !this.isPaused) {
+            this.pauseGame();
+        }
+    },
+
+    isActive() {
+        return Boolean(this.isRunning);
+    },
+
+    isPaused() {
+        return Boolean(this.isPaused);
+    },
+
+    getScores() {
+        return {
+            score: this.score,
+            highScore: this.highScore,
+            totalGames: Storage.getSnakeTotalGames()
+        };
+    },
+
     init() {
+        if (this.initialized) return;
+        this.initialized = true;
+
         this.cacheElements();
         this.setupCanvas();
         this.bindEvents();
@@ -253,6 +300,8 @@ const SnakeGame = {
     },
 
     startGame() {
+        clearTimeout(this.gameLoopId);
+        this.gameLoopId = null;
         this.resetGame(false);
         this.isRunning = true;
         this.isPaused = false;
@@ -266,6 +315,9 @@ const SnakeGame = {
         this.elements.resumeBtn.classList.add('hidden');
 
         SoundManager.playClick();
+        if (window.EventBus) {
+            EventBus.emit('game:start', { gameId: 'snake', mode: 'classic' });
+        }
         this.runLoop();
     },
 
@@ -273,21 +325,32 @@ const SnakeGame = {
         if (!this.isRunning || this.isPaused) return;
         this.isPaused = true;
         clearTimeout(this.gameLoopId);
+        this.gameLoopId = null;
 
         this.elements.pauseOverlay.classList.remove('hidden');
         this.elements.pauseBtn.classList.add('hidden');
         this.elements.resumeBtn.classList.remove('hidden');
         SoundManager.playClick();
+
+        if (window.EventBus) {
+            EventBus.emit('game:pause', { gameId: 'snake' });
+        }
     },
 
     resumeGame() {
         if (!this.isRunning || !this.isPaused) return;
         this.isPaused = false;
+        clearTimeout(this.gameLoopId);
+        this.gameLoopId = null;
 
         this.elements.pauseOverlay.classList.add('hidden');
         this.elements.pauseBtn.classList.remove('hidden');
         this.elements.resumeBtn.classList.add('hidden');
         SoundManager.playClick();
+
+        if (window.EventBus) {
+            EventBus.emit('game:resume', { gameId: 'snake' });
+        }
 
         this.runLoop();
     },
@@ -368,11 +431,12 @@ const SnakeGame = {
 
     runLoop() {
         if (!this.isRunning || this.isPaused) return;
+        clearTimeout(this.gameLoopId);
 
         this.update();
         this.draw();
 
-        if (this.isRunning) {
+        if (this.isRunning && !this.isPaused) {
             this.gameLoopId = setTimeout(() => this.runLoop(), this.currentSpeed);
         }
     },
@@ -411,6 +475,9 @@ const SnakeGame = {
             this.foodEatenCount++;
             ateFood = true;
             SoundManager.playEat(false);
+            if (window.EventBus) {
+                EventBus.emit('game:score', { gameId: 'snake', score: this.score, delta: 10 });
+            }
             this.spawnFood();
 
             // Check if golden food should spawn (every 5 normal foods)
@@ -427,6 +494,9 @@ const SnakeGame = {
             this.score += 30;
             ateFood = true;
             SoundManager.playEat(true);
+            if (window.EventBus) {
+                EventBus.emit('game:score', { gameId: 'snake', score: this.score, delta: 30 });
+            }
             this.goldenFood = null;
         }
 
@@ -455,6 +525,7 @@ const SnakeGame = {
     handleCrash() {
         this.isRunning = false;
         clearTimeout(this.gameLoopId);
+        this.gameLoopId = null;
         SoundManager.playCrash();
 
         // Increment total games
@@ -467,6 +538,16 @@ const SnakeGame = {
             Storage.saveSnakeHighScore(this.highScore);
             this.elements.highScore.textContent = this.highScore;
             setTimeout(() => SoundManager.playHighScore(), 300);
+        }
+
+        if (window.EventBus) {
+            EventBus.emit('game:end', {
+                gameId: 'snake',
+                outcome: 'game_over',
+                score: this.score,
+                highScore: this.highScore,
+                isNewRecord
+            });
         }
 
         // Show Game Over overlay

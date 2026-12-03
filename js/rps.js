@@ -5,6 +5,11 @@
  */
 
 const RPS = {
+    // Common Game Lifecycle Identity
+    id: 'rps',
+    name: 'Rock Paper Scissors',
+    initialized: false,
+
     // Mode: 'pvc' (Single Player vs Computer) or 'pvp' (Two Players on Same Device)
     mode: 'pvc',
 
@@ -13,6 +18,8 @@ const RPS = {
     p2Choice: null,
     computerChoice: null,
     isProcessing: false,
+    isPaused: false,
+    battleTimeoutId: null,
     currentStep: 'p1_turn', // 'p1_turn', 'handover', 'p2_turn', 'round_result'
 
     // Choices metadata
@@ -25,7 +32,54 @@ const RPS = {
     // Cached elements
     elements: {},
 
+    // Standard Game Lifecycle Interface
+    start(options = {}) {
+        this.resetRound(true);
+    },
+
+    pause() {
+        this.isPaused = true;
+        if (window.EventBus) {
+            EventBus.emit('game:pause', { gameId: 'rps' });
+        }
+    },
+
+    resume() {
+        this.isPaused = false;
+        if (window.EventBus) {
+            EventBus.emit('game:resume', { gameId: 'rps' });
+        }
+    },
+
+    reset(playSound = true) {
+        this.resetRound(playSound);
+    },
+
+    cleanup() {
+        if (this.battleTimeoutId) {
+            clearTimeout(this.battleTimeoutId);
+            this.battleTimeoutId = null;
+        }
+        this.isProcessing = false;
+        this.isPaused = false;
+    },
+
+    isActive() {
+        return Boolean(this.isProcessing || this.currentStep !== 'p1_turn');
+    },
+
+    isPaused() {
+        return Boolean(this.isPaused);
+    },
+
+    getScores() {
+        return Storage.getRPSScores(this.mode);
+    },
+
     init() {
+        if (this.initialized) return;
+        this.initialized = true;
+
         this.cacheElements();
         this.bindEvents();
         this.loadScores();
@@ -140,6 +194,11 @@ const RPS = {
     },
 
     resetRound(playSound = true) {
+        if (this.battleTimeoutId) {
+            clearTimeout(this.battleTimeoutId);
+            this.battleTimeoutId = null;
+        }
+        this.isPaused = false;
         this.p1Choice = null;
         this.p2Choice = null;
         this.computerChoice = null;
@@ -164,10 +223,14 @@ const RPS = {
         if (playSound) {
             SoundManager.playClick();
         }
+
+        if (window.EventBus) {
+            EventBus.emit('game:start', { gameId: 'rps', mode: this.mode });
+        }
     },
 
     handlePlayerSelect(choice) {
-        if (this.isProcessing) return;
+        if (this.isProcessing || this.isPaused) return;
 
         SoundManager.playClick();
 
@@ -217,7 +280,9 @@ const RPS = {
         this.computerChoice = choiceKeys[Math.floor(Math.random() * choiceKeys.length)];
 
         // Reveal choices after 700ms animation
-        setTimeout(() => {
+        if (this.battleTimeoutId) clearTimeout(this.battleTimeoutId);
+        this.battleTimeoutId = setTimeout(() => {
+            this.battleTimeoutId = null;
             this.elements.arenaP1Icon.className = 'rps-arena-icon pop-in';
             this.elements.arenaP2Icon.className = 'rps-arena-icon pop-in';
             
@@ -281,7 +346,9 @@ const RPS = {
         this.elements.arenaP2Label.textContent = 'Revealing...';
         this.elements.turnBanner.innerHTML = '<span>Revealing selections...</span>';
 
-        setTimeout(() => {
+        if (this.battleTimeoutId) clearTimeout(this.battleTimeoutId);
+        this.battleTimeoutId = setTimeout(() => {
+            this.battleTimeoutId = null;
             this.elements.arenaP1Icon.className = 'rps-arena-icon pop-in';
             this.elements.arenaP2Icon.className = 'rps-arena-icon pop-in';
             
@@ -347,6 +414,17 @@ const RPS = {
         // Save scores & update DOM
         Storage.saveRPSScores(this.mode, scores);
         this.loadScores();
+
+        if (window.EventBus) {
+            EventBus.emit('game:end', {
+                gameId: 'rps',
+                mode: this.mode,
+                outcome: titleClass,
+                choice1,
+                choice2,
+                isPvp
+            });
+        }
 
         // Show result box
         this.elements.resultTitle.textContent = title;
